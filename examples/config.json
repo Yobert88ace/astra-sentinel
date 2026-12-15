@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "timezone": "+08:00",
+  "mode": "balanced",
+  "quiet_start": "00:00",
+  "quiet_end": "08:00",
+  "day_min": "orange",
+  "night_min": "red",
+  "red_score": 90,
+  "orange_score": 75,
+  "daily_limit": 3,
+  "delay_minutes": 3,
+  "topics": ["AI 新品", "AI 限免", "海外热点", "AI 视频玩法"],
+  "nickname": "朋友",
+  "voice_engine": "auto",
+  "voice_name": "",
+  "style": "可爱俏皮",
+  "opener": "号外号外！",
+  "allow_standard_alarm": false
+}

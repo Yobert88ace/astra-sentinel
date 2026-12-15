@@ -1,0 +1,23 @@
+{
+  "event_id": "fictional-ai-launch-001",
+  "update_id": "original",
+  "material_update": false,
+  "title": "示例 AI 发布消息",
+  "topic": "AI 新品",
+  "summary": "虚构测试事件，仅供验证判级及 Muse 指令生成，不代表真实新闻。",
+  "source_urls": ["https://example.com/fictional-announcement"],
+  "verified": true,
+  "published_at": "2026-12-15T23:50:00+08:00",
+  "expires_at": "2026-12-16T01:00:00+08:00",
+  "scores": {
+    "relevance": 25,
+    "impact": 25,
+    "urgency": 25,
+    "scarcity": 15,
+    "virality": 10
+  },
+  "immediate_value": true,
+  "morning_loss": true,
+  "action_ready": true,
+  "voice_script": "号外号外！朋友，发现一条虚构的 AI 新品发布测试消息。现在只是测试闹钟，请放心继续休息。"
+}
