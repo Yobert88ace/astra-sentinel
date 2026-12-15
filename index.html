@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Astra Sentinel · AI 热点哨兵</title>
+  <style>
+    :root{
+      font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+      color:#ecf5ff;
+      background:#090e1e;
+      --ink:#ecf5ff;
+      --muted:#94a5c1;
+      --line:#293550;
+      --panel:#111b30;
+      --cyan:#58e9db;
+      --orange:#ffb66b;
+      --red:#ff657b;
+      --r:20px
+    }
+    *{
+      box-sizing:border-box
+    }
+    html{
+      scroll-behavior:smooth
+    }
+    body{
+      margin:0;
+      min-width:320px;
+      background:radial-gradient(ellipse 80% 35% at 52% -5%,#1d3457 0%,transparent 80%),linear-gradient(180deg,#0b1328,#090e1e 42%);
+      line-height:1.55
+    }
+    button,input,select,textarea{
+      font:inherit
+    }
+    button{
+      cursor:pointer
+    }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+      outline:2px solid var(--cyan);
+      outline-offset:3px
+    }
+    .wrap{
+      max-width:1320px;
+      margin:auto;
+      padding:24px clamp(18px,4vw,54px) 64px
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:31px
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      font-weight:800;
+      letter-spacing:.08em;
+      font-size:14px
+    }
+    .brand-mark{
+      height:30px;
+      width:30px;
+      border:1.5px solid var(--cyan);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:var(--cyan);
+      box-shadow:0 0 24px #45dbcb44
+    }
+    .tag{
+      font-size:11px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-weight:800
+    }
+    .top a{
+      color:var(--muted);
+      font-size:13px;
+      text-decoration:none
+    }
+    .top a:hover{
+      color:var(--cyan)
+    }
+    .intro{
+      display:grid;
+      grid-template-columns:minmax(0,1.06fr) minmax(300px,.94fr);
+      gap:26px;
+      align-items:center;
+      margin-bottom:24px
+    }
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--cyan);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.15em
+    }
+    .dot{
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 0 5px #58e9db20,0 0 14px var(--cyan)
+    }
+    h1{
+      font-size:clamp(35px,4.6vw,64px);
+      line-height:1.12;
+      letter-spacing:-.055em;
+      margin:14px 0 16px
+    }
+    h1 span{
+      color:var(--cyan)
+    }
+    .lead{
+      max-width:610px;
+      color:#c7d5e9;
+      font-size:clamp(15px,1.5vw,17px);
+      margin:0
+    }
+    .intro-note{
+      display:flex;
+      gap:9px;
+      align-items:center;
+      margin-top:20px;
+      color:var(--muted);
+      font-size:12px
+    }
+    .intro-note strong{
+      color:var(--orange);
+      font-weight:650
+    }
+    .radar{
+      position:relative;
+      min-height:275px;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border:1px solid #2b4b60;
+      border-radius:26px;
+      background:radial-gradient(circle at 50% 50%,#123648 0%,#102439 31%,#10192c 64%,#111b30 100%);
+      box-shadow:inset 0 0 55px #06111c,0 20px 55px #0004
+    }
+    .radar:before{
+      content:"";
+      position:absolute;
+      width:270px;
+      height:270px;
+      background:conic-gradient(from 20deg,transparent 0deg,transparent 295deg,#4ddecf30 330deg,#58e9db75 359deg,transparent 360deg);
+      border-radius:50%;
+      animation:sweep 9s linear infinite
+    }
+    .radar svg{
+      width:min(100%,350px);
+      height:275px;
+      position:relative
+    }
+    .radar-code{
+      position:absolute;
+      bottom:17px;
+      left:20px;
+      color:#89a7bb;
+      font:11px/1.5 monospace;
+      letter-spacing:.06em
+    }
+    .radar-live{
+      position:absolute;
+      top:17px;
+      right:18px;
+      color:var(--cyan);
+      font:10px monospace;
+      letter-spacing:.12em
+    }
+    .radar-live:before{
+      content:"●";
+      margin-right:6px
+    }
+    @keyframes sweep{
+      to{
+      transform:rotate(360deg)
+    }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .radar:before{
+      animation:none
+    }
+    }
+    .workspace{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(325px,.9fr);
+      gap:20px;
+      align-items:start
+    }
+    .panel{
+      background:linear-gradient(145deg,#142039e8,#0e1729f5);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:0 22px 60px #02061150
+    }
+    .config{
+      padding:24px
+    }
+    .panel-title{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start
+    }
+    .panel-title h2,.output h2{
+      margin:0;
+      font-size:21px;
+      letter-spacing:-.035em
+    }
+    .panel-title p,.output .sub{
+      margin:5px 0 0;
+      color:var(--muted);
+      font-size:13px
+    }
+    .step{
+      font:700 11px monospace;
+      color:var(--cyan);
+      border:1px solid #4ad5c644;
+      padding:5px 9px;
+      border-radius:30px
+    }
+    fieldset{
+      border:0;
+      padding:0;
+      margin:24px 0 0;
+      min-width:0
+    }
+    legend{
+      font-weight:750;
+      font-size:14px;
+      margin-bottom:11px
+    }
+    .helper{
+      color:var(--muted);
+      font-size:12px;
+      margin:1px 0 12px
+    }
+    .topic-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:8px
+    }
+    .pill{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:39px;
+      border:1px solid #32415c;
+      border-radius:11px;
+      background:#16243b;
+      color:#bfcee2;
+      font-size:12px;
+      text-align:center;
+      padding:7px
+    }
+    .pill input{
+      position:absolute;
+      opacity:0;
+      inset:0;
+      cursor:pointer
+    }
+    .pill:has(input:checked){
+      border-color:#58e9db9c;
+      color:#a7fff4;
+      background:#123d49;
+      box-shadow:inset 0 0 0 1px #58e9db21
+    }
+    .pill:has(input:focus-visible){
+      outline:2px solid var(--cyan);
+      outline-offset:2px
+    }
+    .mode-grid{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:8px
+    }
+    .mode{
+      position:relative;
+      border:1px solid #33415b;
+      border-radius:12px;
+      min-height:77px;
+      padding:10px;
+      background:#142137
+    }
+    .mode input{
+      position:absolute;
+      opacity:0;
+      inset:0;
+      width:100%;
+      height:100%;
+      margin:0;
+      cursor:pointer
+    }
+    .mode:has(input:checked){
+      border-color:#58e9db9c;
+      background:linear-gradient(135deg,#183b47,#162740)
+    }
+    .mode:has(input:focus-visible){
+      outline:2px solid var(--cyan);
+      outline-offset:2px
+    }
+    .mode strong{
+      font-size:13px;
+      display:block
+    }
+    .mode small{
+      color:var(--muted);
+      font-size:10px;
+      display:block;
+      margin-top:4px
+    }
+    .mode:has(input:checked) small{
+      color:#b8e6e3
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:0
+    }
+    .field label{
+      font-size:12px;
+      color:#bdcce0
+    }
+    .field input,.field select,.field textarea{
+      width:100%;
+      min-height:40px;
+      color:var(--ink);
+      background:#0e182b;
+      border:1px solid #33415c;
+      border-radius:9px;
+      padding:8px 10px;
+      outline:none
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--cyan)
+    }
+    .field input:disabled,.field select:disabled{
+      opacity:.55;
+      cursor:not-allowed
+    }
+    .field textarea{
+      min-height:70px;
+      resize:vertical
+    }
+    .field input::placeholder{
+      color:#667b99
+    }
+    .field small{
+      color:var(--muted);
+      font-size:11px
+    }
+    .stack{
+      display:grid;
+      gap:12px
+    }
+    .check{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      font-size:12px;
+      color:#c3d0e2
+    }
+    .check input{
+      accent-color:var(--cyan);
+      margin-top:4px
+    }
+    .line{
+      border-top:1px solid var(--line);
+      margin:24px 0 0
+    }
+    .row-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px
+    }
+    .row-title span{
+      color:var(--muted);
+      font-size:11px
+    }
+    .output{
+      padding:24px;
+      position:sticky;
+      top:18px
+    }
+    .status-line{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:9px;
+      margin:18px 0 10px
+    }
+    .label{
+      font-size:11px;
+      letter-spacing:.11em;
+      color:var(--muted);
+      text-transform:uppercase;
+      font-weight:800
+    }
+    .badge{
+      border:1px solid #478c77;
+      color:#a2f3d5;
+      background:#15332f;
+      padding:3px 8px;
+      border-radius:20px;
+      font-size:11px
+    }
+    .matrix{
+      border:1px solid #34415a;
+      border-radius:12px;
+      overflow:hidden;
+      background:#0f192c
+    }
+    .matrix-row{
+      display:grid;
+      grid-template-columns:95px 1fr 1fr;
+      gap:8px;
+      padding:9px 12px;
+      font-size:12px;
+      border-top:1px solid #26364d
+    }
+    .matrix-row:first-child{
+      border-top:0;
+      color:#8da4be;
+      background:#152239;
+      font-size:11px
+    }
+    .matrix-row span:nth-child(2),.matrix-row span:nth-child(3){
+      text-align:center
+    }
+    .red{
+      color:var(--red)
+    }
+    .orange{
+      color:var(--orange)
+    }
+    .muted{
+      color:#8393ab
+    }
+    .preview{
+      margin:16px 0;
+      background:#111e33;
+      border-left:2px solid var(--cyan);
+      padding:12px 14px;
+      border-radius:0 10px 10px 0;
+      color:#dfebfa;
+      font-size:13px;
+      min-height:82px
+    }
+    .preview strong{
+      font-size:11px;
+      color:var(--cyan);
+      letter-spacing:.08em;
+      display:block;
+      margin-bottom:6px
+    }
+    .preview p{
+      margin:0
+    }
+    .notice{
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.6;
+      margin:10px 0
+    }
+    .actions{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:9px
+    }
+    .btn{
+      background:#1a2b43;
+      border:1px solid #39506c;
+      color:#e8f2ff;
+      border-radius:10px;
+      padding:9px 10px;
+      min-height:40px;
+      font-size:12px;
+      font-weight:750
+    }
+    .btn:hover{
+      border-color:var(--cyan);
+      background:#1c3b4a
+    }
+    .btn.primary{
+      background:var(--cyan);
+      color:#071b24;
+      border-color:var(--cyan)
+    }
+    .btn.primary:hover{
+      background:#a1fff3
+    }
+    .btn.wide{
+      grid-column:1/-1
+    }
+    .btn:disabled{
+      opacity:.44;
+      cursor:not-allowed
+    }
+    .status{
+      min-height:22px;
+      color:var(--cyan);
+      font-size:12px;
+      margin:12px 0 0
+    }
+    .status.error{
+      color:var(--red)
+    }
+    details{
+      border-top:1px solid var(--line);
+      margin-top:15px;
+      padding-top:12px
+    }
+    summary{
+      cursor:pointer;
+      color:#bdcee1;
+      font-size:12px;
+      font-weight:700
+    }
+    pre{
+      white-space:pre-wrap;
+      word-break:break-word;
+      max-height:220px;
+      overflow:auto;
+      color:#bdd6e5;
+      background:#091323;
+      border:1px solid #273c54;
+      padding:11px;
+      border-radius:9px;
+      font-size:11px
+    }
+    .foot{
+      margin-top:26px;
+      color:#7f92ac;
+      font-size:11px;
+      display:flex;
+      gap:14px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      border-top:1px solid #22324a;
+      padding-top:19px
+    }
+    .foot strong{
+      color:#b2c6da
+    }
+    @media(max-width:920px){
+      .intro{
+      grid-template-columns:1fr 300px
+    }
+    .workspace{
+      grid-template-columns:1fr
+    }
+    .output{
+      position:static
+    }
+    .radar{
+      min-height:245px
+    }
+    .radar svg{
+      height:245px
+    }
+    }
+    @media(max-width:680px){
+      .wrap{
+      padding:17px 15px 38px
+    }
+    .top{
+      margin-bottom:22px
+    }
+    .top a{
+      font-size:11px
+    }
+    .intro{
+      grid-template-columns:1fr
+    }
+    .radar{
+      min-height:170px
+    }
+    .radar svg{
+      height:170px
+    }
+    .radar:before{
+      width:180px;
+      height:180px
+    }
+    .radar-code{
+      font-size:9px
+    }
+    .lead{
+      font-size:14px
+    }
+    .config,.output{
+      padding:18px
+    }
+    .topic-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+    .mode-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+    .grid-3{
+      grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+    .matrix-row{
+      grid-template-columns:75px 1fr 1fr;
+      padding:8px 9px
+    }
+    .foot{
+      display:block
+    }
+    .foot p{
+      margin:5px 0
+    }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+<div class="brand">
+<span class="brand-mark">✦</span>
+<span>ASTRA <span style="color:var(--cyan)">SENTINEL</span>
+</span>
+</div>
+<a href="#configure">配置我的哨兵 ↗</a>
+</header>
+    <section class="intro" aria-labelledby="hero-title">
+<div>
+<div class="eyebrow">
+<span class="dot">
+</span> 给 X 创作者的 AI 信息差雷达</div>
+<h1 id="hero-title">让重要消息，<br>
+<span>自己找到你。</span>
+</h1>
+<p class="lead">筛选 AI 新品、限时机会与海外高潜力线索。你决定什么值得提醒，Muse 负责用你喜欢的声音叫醒你。</p>
+<div class="intro-note">
+<strong>● 当前仅生成配置与指令</strong>
+<span>不会启动监测，也不会自动给 Muse 发送消息。</span>
+</div>
+</div>
+      <div class="radar" aria-hidden="true">
+<span class="radar-live">SIGNAL MAP / DEMO</span>
+<svg viewBox="0 0 350 275" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="arc" x1="45" y1="20" x2="290" y2="245">
+<stop stop-color="#5DEAD9"/>
+<stop offset="1" stop-color="#5DEAD9" stop-opacity=".06"/>
+</linearGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="4"/>
+</filter>
+</defs>
+<circle cx="175" cy="137" r="112" stroke="#62b9b5" stroke-opacity=".23"/>
+<circle cx="175" cy="137" r="78" stroke="#62b9b5" stroke-opacity=".25"/>
+<circle cx="175" cy="137" r="43" stroke="#62b9b5" stroke-opacity=".3"/>
+<path d="M175 16V258M53 137H297" stroke="#62b9b5" stroke-opacity=".18"/>
+<path d="M96 58L254 216M254 58L96 216" stroke="#62b9b5" stroke-opacity=".1"/>
+<path d="M175 137L244 48" stroke="url(#arc)" stroke-width="2"/>
+<circle cx="175" cy="137" r="5" fill="#5DEAD9"/>
+<circle cx="237" cy="77" r="7" fill="#5DEAD9" filter="url(#glow)"/>
+<circle cx="237" cy="77" r="3" fill="#A8FFF2"/>
+<circle cx="89" cy="177" r="5" fill="#FFB66B" filter="url(#glow)"/>
+<circle cx="89" cy="177" r="3" fill="#FFB66B"/>
+<circle cx="283" cy="148" r="4" fill="#FF657B"/>
+<path d="M247 68h61M79 181H39" stroke="#577c8f"/>
+<text x="254" y="63" fill="#99F7DF" font-size="9" font-family="monospace">AI / 92</text>
+<text x="14" y="177" fill="#FFB66B" font-size="9" font-family="monospace">76</text>
+<text x="259" y="167" fill="#FF657B" font-size="9" font-family="monospace">RED</text>
+</svg>
+<span class="radar-code">SOURCE → VERIFY → SCORE → VOICE</span>
+</div>
+    </section>
+    <main class="workspace" id="configure">
+<form id="form" class="panel config" novalidate>
+<div class="panel-title">
+<div>
+<h2>设置你的判断标准</h2>
+<p>几分钟完成，配置只保存在当前浏览器或你导出的文件中。</p>
+</div>
+<span class="step">01 / CONFIG</span>
+</div>
+      <fieldset>
+<legend>关注什么</legend>
+<p class="helper">至少选一项。只监测与你的 X 内容方向有关的线索。</p>
+<div class="topic-grid" id="topics">
+<label class="pill">
+<input type="checkbox" value="AI 新品" checked>AI 新品</label>
+<label class="pill">
+<input type="checkbox" value="AI 限免">AI 限免</label>
+<label class="pill">
+<input type="checkbox" value="海外热点">海外热点</label>
+<label class="pill">
+<input type="checkbox" value="AI 视频玩法">AI 视频玩法</label>
+<label class="pill">
+<input type="checkbox" value="官方账号">官方账号</label>
+<label class="pill">
+<input type="checkbox" value="AI 工具更新">AI 工具更新</label>
+</div>
+<div class="field" style="margin-top:10px">
+<label for="customTopics">其他主题，用中文逗号分隔</label>
+<input id="customTopics" maxlength="2500" placeholder="例如：开源模型，创作者收益">
+</div>
+</fieldset>
+      <fieldset>
+<legend>什么时候值得叫醒你</legend>
+<div class="mode-grid">
+<label class="mode">
+<input type="radio" name="mode" value="quiet">
+<strong>💤 安静</strong>
+<small>白天红色 / 夜间静默</small>
+</label>
+<label class="mode">
+<input type="radio" name="mode" value="balanced" checked>
+<strong>⚖ 均衡</strong>
+<small>白天橙色 / 夜间红色</small>
+</label>
+<label class="mode">
+<input type="radio" name="mode" value="fast">
+<strong>⚡ 抢跑</strong>
+<small>白天橙色 / 夜间橙色</small>
+</label>
+<label class="mode">
+<input type="radio" name="mode" value="off">
+<strong>◌ 摆烂</strong>
+<small>全天关闭 / 红色也不提醒</small>
+</label>
+<label class="mode">
+<input type="radio" name="mode" value="custom">
+<strong>⌘ 自定义</strong>
+<small>自己选择两个门槛</small>
+</label>
+</div>
+<div class="grid-2" style="margin-top:14px">
+<div class="field">
+<label for="dayMin">白天最低提醒级别</label>
+<select id="dayMin">
+<option value="red">红色</option>
+<option value="orange" selected>橙色</option>
+<option value="off">关闭</option>
+</select>
+</div>
+<div class="field">
+<label for="nightMin">安静时段最低提醒级别</label>
+<select id="nightMin">
+<option value="red" selected>红色</option>
+<option value="orange">橙色</option>
+<option value="off">关闭</option>
+</select>
+</div>
+</div>
+<p class="helper" id="modeHelp" style="margin-top:8px">系统按预计响铃时间判断是否在安静时段。黄色和绿色只进入摘要。</p>
+</fieldset>
+      <fieldset>
+<legend>安静时段与分数</legend>
+<div class="grid-2">
+<div class="field">
+<label for="quietStart">开始</label>
+<input id="quietStart" type="time" value="00:00" required>
+</div>
+<div class="field">
+<label for="quietEnd">结束</label>
+<input id="quietEnd" type="time" value="08:00" required>
+</div>
+<div class="field">
+<label for="orangeScore">橙色起点</label>
+<input id="orangeScore" type="number" min="60" max="99" value="75" required>
+</div>
+<div class="field">
+<label for="redScore">红色起点</label>
+<input id="redScore" type="number" min="61" max="100" value="90" required>
+</div>
+</div>
+<div class="field" style="margin-top:12px">
+<label for="timezone">判断时区</label>
+<input id="timezone" value="+08:00" maxlength="64" list="timezones" placeholder="+08:00 或 Asia/Shanghai">
+<datalist id="timezones">
+<option value="+08:00">
+<option value="Asia/Shanghai">
+<option value="America/New_York">
+<option value="Europe/London">
+</datalist>
+<small>可用 UTC 偏移量或 IANA 时区名称。</small>
+</div>
+<p class="helper" style="margin-top:8px">评分还要通过来源核实、时间价值和重复提醒检查。分数本身不保证响铃。</p>
+</fieldset>
+      <fieldset>
+<legend>提醒节奏</legend>
+<div class="grid-2">
+<div class="field">
+<label for="dailyLimit">每日最多提醒次数</label>
+<input id="dailyLimit" type="number" min="1" max="30" value="3" required>
+</div>
+<div class="field">
+<label for="delayMinutes">核验判级后几分钟响铃</label>
+<input id="delayMinutes" type="number" min="1" max="30" value="3" required>
+</div>
+</div>
+</fieldset>
+      <div class="line">
+</div>
+<fieldset>
+<div class="row-title">
+<legend style="margin:0">听起来像谁</legend>
+<span>02 / VOICE</span>
+</div>
+<p class="helper" style="margin-top:9px">Fish 由你自己的环境调用。没有 Fish 时用 Muse 内置语音。</p>
+<div class="grid-2">
+<div class="field">
+<label for="nickname">怎么称呼你</label>
+<input id="nickname" value="朋友" maxlength="40">
+</div>
+<div class="field">
+<label for="opener">开场白</label>
+<input id="opener" value="号外号外！" maxlength="80">
+</div>
+<div class="field">
+<label for="voiceEngine">声音来源</label>
+<select id="voiceEngine">
+<option value="auto">自动 · 优先 Fish</option>
+<option value="fish">Fish 自定义声音</option>
+<option value="muse">Muse 内置语音</option>
+</select>
+</div>
+<div class="field">
+<label for="voiceName">音色名称（可选）</label>
+<input id="voiceName" maxlength="80" placeholder="例如：我在 Muse 里设置的声音">
+</div>
+<div class="field" style="grid-column:1/-1">
+<label for="style">播报风格</label>
+<input id="style" list="styles" value="可爱俏皮" maxlength="80">
+<datalist id="styles">
+<option value="可爱俏皮">
+<option value="简洁专业">
+<option value="沉稳管家">
+<option value="轻松活泼">
+</datalist>
+</div>
+</div>
+<label class="check" style="margin-top:13px">
+<input id="allowStandardAlarm" type="checkbox">
+<span>自定义语音不可用时，允许使用普通有声闹钟</span>
+</label>
+</fieldset>
+    </form>
+    <aside class="panel output" aria-label="配置预览与导出">
+<div class="panel-title">
+<div>
+<h2>你的配置预览</h2>
+<p class="sub">把配置交给运行环境，再将语音指令发给自己的 Muse。</p>
+</div>
+<span class="step">03 / USE</span>
+</div>
+<div class="status-line">
+<span class="label">提醒门槛</span>
+<span class="badge" id="modeBadge">均衡模式</span>
+</div>
+<div class="matrix">
+<div class="matrix-row">
+<span>信号强度</span>
+<span id="dayHeading">白天</span>
+<span id="nightHeading">00:00 — 08:00</span>
+</div>
+<div class="matrix-row">
+<span class="red">● 红色</span>
+<span id="redDay">语音闹钟</span>
+<span id="redNight">语音闹钟</span>
+</div>
+<div class="matrix-row">
+<span class="orange">● 橙色</span>
+<span id="orangeDay">语音闹钟</span>
+<span id="orangeNight">静默</span>
+</div>
+<div class="matrix-row">
+<span class="muted">● 黄 / 绿</span>
+<span id="lowDay">摘要</span>
+<span id="lowNight">摘要</span>
+</div>
+</div>
+<p class="notice" id="outputModeNote" hidden>全天静默，仅在本地查看配置。页面不会发送给 Muse，也不会生成测试闹钟指令。</p>
+<div class="preview">
+<strong id="sampleHeading">播报示例 · 虚构测试</strong>
+<p id="sampleText">
+</p>
+</div>
+<p class="notice">语音试听使用当前浏览器的系统声音，仅预览文案节奏。Muse 的真实音色以手机测试闹钟为准。</p>
+<div class="actions">
+<button type="button" class="btn" id="listenBtn">▶ 试听文案</button>
+<button type="button" class="btn" id="stopBtn">■ 停止试听</button>
+<button type="button" class="btn primary wide" id="copyMuseBtn">复制 Muse 配置指令</button>
+<button type="button" class="btn" id="copyTestBtn">复制 3 分钟测试闹钟</button>
+<button type="button" class="btn" id="copyJsonBtn">复制 JSON</button>
+<button type="button" class="btn" id="saveBtn">保存到本机</button>
+<button type="button" class="btn" id="exportBtn">导出配置文件</button>
+<button type="button" class="btn" id="importBtn">导入配置文件</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+</div>
+<p id="status" class="status" role="status" aria-live="polite">
+</p>
+<details>
+<summary>预览配置 JSON</summary>
+<pre id="jsonPreview">
+</pre>
+</details>
+<p class="notice">此页不收集密钥，也不启动监测。复制按钮只把文字放到剪贴板，不会发送给 Muse。部署监测和响铃需使用你自己的账号与设备。</p>
+</aside>
+</main>
+<footer class="foot">
+<p>
+<strong>ASTRA SENTINEL</strong> · X 创作者的 AI 信息差提醒配置</p>
+<p>本地优先 · 公开模板不包含个人凭据 · 演示事件均为虚构</p>
+</footer>
+  </div>
+  <script>
+    'use strict';
+    const $=id=>document.getElementById(id);
+    const predefined=['AI 新品','AI 限免','海外热点','AI 视频玩法','官方账号','AI 工具更新'];
+    const modes={quiet:['red','off'],balanced:['orange','red'],fast:['orange','orange'],off:['off','off']};
+    const modeNames={quiet:'安静模式',balanced:'均衡模式',fast:'抢跑模式',off:'摆烂模式',custom:'自定义模式'};
+    const levelNames={red:'红色',orange:'橙色',off:'关闭提醒'};
+    const values={quietStart:'quiet_start',quietEnd:'quiet_end',timezone:'timezone',dayMin:'day_min',nightMin:'night_min',orangeScore:'orange_score',redScore:'red_score',dailyLimit:'daily_limit',delayMinutes:'delay_minutes',nickname:'nickname',voiceEngine:'voice_engine',voiceName:'voice_name',style:'style',opener:'opener'};
+    const form=$('form');
+    let readyConfig=null;
+    function selectedMode(){return form.querySelector('input[name="mode"]:checked')?.value||'balanced'}
+    function syncMode(){const mode=selectedMode(),custom=mode==='custom';
+    if(!custom){$('dayMin').value=modes[mode][0];
+    $('nightMin').value=modes[mode][1]}$('dayMin').disabled=!custom;
+    $('nightMin').disabled=!custom;
+    render()}
+    function collect(){const topics=[...form.querySelectorAll('#topics input:checked')].map(i=>i.value);
+    const extras=$('customTopics').value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean);
+    return {version:1,timezone:$('timezone').value.trim(),mode:selectedMode(),quiet_start:$('quietStart').value,quiet_end:$('quietEnd').value,day_min:$('dayMin').value,night_min:$('nightMin').value,red_score:Number($('redScore').value),orange_score:Number($('orangeScore').value),daily_limit:Number($('dailyLimit').value),delay_minutes:Number($('delayMinutes').value),topics:[...new Set([...topics,...extras])],nickname:$('nickname').value.trim(),voice_engine:$('voiceEngine').value,voice_name:$('voiceName').value.trim(),style:$('style').value.trim(),opener:$('opener').value.trim(),allow_standard_alarm:$('allowStandardAlarm').checked}}
+    function validTime(s){return /^([01]\d|2[0-3]):[0-5]\d$/.test(s)}
+    function shortString(v,min,max,label){if(typeof v!=='string'||v.length<min||v.length>max||/[\r\n\u0000-\u001f]/.test(v))throw Error(label+'长度或格式不正确')}
+    function validTimezone(s){if(typeof s!=='string')return false;
+    const m=/^([+-])(\d{2}):(\d{2})$/.exec(s);
+    if(m)return Number(m[2])<=14&&Number(m[3])<60&&(Number(m[2])<14||Number(m[3])===0);
+    if(!/^[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+)+$/.test(s))return false;
+    try{new Intl.DateTimeFormat('en',{timeZone:s});
+    return true}catch{return false}}
+    function validate(c){if(!c||typeof c!=='object'||Array.isArray(c)||c.version!==1||!validTimezone(c.timezone))throw Error('配置版本或时区无效');
+    const required=['version','timezone','mode','quiet_start','quiet_end','day_min','night_min','red_score','orange_score','daily_limit','delay_minutes','topics','nickname','voice_engine','voice_name','style','opener','allow_standard_alarm'];
+    if(Object.keys(c).length!==required.length||required.some(key=>!Object.hasOwn(c,key)))throw Error('配置字段不完整或包含未知字段');
+    if(!['quiet','balanced','fast','off','custom'].includes(c.mode))throw Error('提醒模式无效');
+    if(!validTime(c.quiet_start)||!validTime(c.quiet_end)||c.quiet_start===c.quiet_end)throw Error('安静时段的起止时间不能相同');
+    if(!['red','orange','off'].includes(c.day_min)||!['red','orange','off'].includes(c.night_min))throw Error('提醒级别无效');
+    if(c.mode!=='custom'&&(c.day_min!==modes[c.mode][0]||c.night_min!==modes[c.mode][1]))throw Error('预设模式与提醒级别不一致');
+    const int=(v,a,b,n)=>{if(!Number.isInteger(v)||v<a||v>b)throw Error(n+'应在 '+a+' 至 '+b+' 之间')};
+    int(c.orange_score,60,99,'橙色起点');
+    int(c.red_score,61,100,'红色起点');
+    if(c.red_score<=c.orange_score)throw Error('红色起点必须高于橙色');
+    int(c.daily_limit,1,30,'每日上限');
+    int(c.delay_minutes,1,30,'响铃延迟');
+    if(!Array.isArray(c.topics)||!c.topics.length||c.topics.length>30)throw Error('请选 1 至 30 个关注主题');
+    c.topics.forEach(t=>{shortString(t,1,80,'主题');if(t.trim()!==t)throw Error('关注主题前后不能有空格')});
+    if(new Set(c.topics).size!==c.topics.length)throw Error('关注主题不能重复');
+    shortString(c.nickname,1,40,'称呼');
+    shortString(c.opener,1,80,'开场白');
+    shortString(c.voice_name,0,80,'音色名称');
+    if(!['auto','fish','muse'].includes(c.voice_engine))throw Error('声音来源无效');
+    shortString(c.style,1,80,'播报风格');
+    if(typeof c.allow_standard_alarm!=='boolean')throw Error('普通闹钟开关无效');
+    return c}
+    function safeConfig(){const c=validate(collect());
+    readyConfig=c;
+    return c}
+    function textSample(c){
+      const sample={
+        '可爱俏皮':'这是虚构试音哦。假设一款视频创作工具刚开放试用，今晚就截止。要不要点开详情看看呀？',
+        '简洁专业':'这是一条虚构试音。假设一款视频创作工具刚开放试用，今晚截止。建议先核对官方页面，再决定是否体验。',
+        '沉稳管家':'向您播报一条虚构试音。假设一款视频创作工具刚开放试用，今晚截止。详情可供您查看。',
+        '轻松活泼':'虚构试音来了！假设有款视频创作工具刚开放试用，今晚就截止。想抢先试试吗？'
+      };
+      return `${c.opener}${c.nickname}，${sample[c.style]||sample['简洁专业']}`;
+    }
+    function levelLabel(level,color){return level==='off'?'静默':level==='red'&&color==='orange'?'静默':'语音闹钟'}
+    function allMuted(c){return c.day_min==='off'&&c.night_min==='off'}
+    function render(){try{const c=safeConfig();
+    const muted=allMuted(c);
+    $('modeBadge').textContent=muted&&c.mode==='custom'?'自定义 · 全天静默':modeNames[c.mode];
+    $('nightHeading').textContent=`${c.quiet_start} — ${c.quiet_end}`;
+    $('redDay').textContent=levelLabel(c.day_min,'red');
+    $('redNight').textContent=levelLabel(c.night_min,'red');
+    $('orangeDay').textContent=levelLabel(c.day_min,'orange');
+    $('orangeNight').textContent=levelLabel(c.night_min,'orange');
+    $('lowDay').textContent=muted?'静默':'摘要';
+    $('lowNight').textContent=muted?'静默':'摘要';
+    $('modeHelp').textContent=muted?'所有信号全天静默，红色也不提醒。只在本地查看配置。':'系统按预计响铃时间判断是否在安静时段。黄色和绿色只进入摘要。';
+    $('outputModeNote').hidden=!muted;
+    $('copyTestBtn').disabled=muted;
+    $('listenBtn').disabled=muted;
+    $('copyMuseBtn').textContent=muted?'复制关闭提醒偏好':'复制 Muse 配置指令';
+    if(muted&&'speechSynthesis'in window)speechSynthesis.cancel();
+    $('sampleHeading').textContent=muted?'当前状态 · 全天静默':'播报示例 · 虚构测试';
+    $('sampleText').textContent=muted?'所有级别都不生成语音提醒，也不主动推送。你可以在这里查看和导出配置。':textSample(c);
+    $('jsonPreview').textContent=JSON.stringify(c,null,2);
+    $('status').textContent='';
+    $('status').classList.remove('error');
+    return true}catch(e){readyConfig=null;
+    $('status').textContent=e.message;
+    $('status').classList.add('error');
+    return false}}
+    function musePrompt(c){
+    if(allMuted(c))return `请记录我的 Astra Sentinel 关闭提醒偏好：全天静默，红色、橙色、黄色、绿色信号都不提醒，也不主动推送摘要或消息。这条仅用于关闭偏好，不是监测或闹钟授权。不要创建或重试闹钟，不要擅自取消、修改或删除已有闹钟。请简要确认已收到。`;
+    const engine=c.voice_engine==='muse'?'请用 Muse 内置声音':c.voice_engine==='fish'?'请优先使用我已配置的 Fish Audio 声音，失败时改用 Muse 内置声音':'如果我已配置 Fish Audio，请优先用它，否则使用 Muse 内置声音。Fish 不可用时改用 Muse 内置声音';
+    const voice=c.voice_name?`指定音色为「${c.voice_name}」。`:'沿用我在 Muse 中选择的声音。';
+    return `请把下面配置用于我自己的 Astra Sentinel 提醒。此消息只保存提醒偏好，不创建监测任务或闹钟。\n\n关注方向：${c.topics.join('、')}。\n提醒模式：${modeNames[c.mode]}。白天最低 ${levelNames[c.day_min]}，安静时段最低 ${levelNames[c.night_min]}。安静时段为 ${c.timezone} 时区 ${c.quiet_start}—${c.quiet_end}，按实际响铃时间判定。橙色起点 ${c.orange_score} 分，红色起点 ${c.red_score} 分，每日最多 ${c.daily_limit} 次，完成判级核验后延迟 ${c.delay_minutes} 分钟设闹钟。未经核实的消息、重复消息、无明确时间价值的红色候选都不要设闹钟。\n称呼我「${c.nickname}」。播报用「${c.opener}」开头，风格「${c.style}」，内容简短说明发生了什么、为什么需要现在看。${engine}。${voice}${c.allow_standard_alarm?'语音失败时可用普通有声闹钟，并明确告知我。':'语音失败时不要改用普通闹钟，请报告失败。'}\n实际执行提醒时，请核对手机设备回执、播报内容和最终状态。`}
+    function testPrompt(c){
+    if(allMuted(c))throw Error('全天静默配置不提供测试闹钟指令。');
+    const engine=c.voice_engine==='muse'?'Muse 内置语音':'我已配置且可用的 Fish Audio 声音，若未配置或不可用则用 Muse 内置语音';
+    return `这是一次虚构语音测试，不包含真实新闻。请从你收到本条指令起 3 分钟后，按手机本地时间，在我的手机上设置一次性语音闹钟。名称「Astra Sentinel 语音测试」，只设置一个。请用${engine}${c.voice_name?`，音色「${c.voice_name}」`:''}。到点只朗读引号内原文，不加前后缀：\n「${textSample(c)}」\n请核对设备回执、语音绑定和闹钟列表，若失败请如实报告。${c.allow_standard_alarm?'若语音失败，可改用普通有声闹钟并说明。':'若语音失败，不要改用普通闹钟。'}`}
+    function announce(message,isError=false){$('status').textContent=message;
+    $('status').classList.toggle('error',isError)}
+    async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);
+    return true}}catch{}const area=document.createElement('textarea');
+    area.value=value;
+    area.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch{}area.remove();
+    if(ok)return true;
+    prompt('自动复制不可用，请手动复制下方文本',value);
+    return false}
+    async function withConfig(action){try{const c=safeConfig();
+    await action(c)}catch(e){announce(e.message,true)}}
+    function apply(c){validate(c);
+    for(const [id,key] of Object.entries(values))$(id).value=c[key];
+    form.querySelector(`input[name="mode"][value="${c.mode}"]`).checked=true;
+    form.querySelectorAll('#topics input').forEach(i=>i.checked=c.topics.includes(i.value));
+    $('customTopics').value=c.topics.filter(t=>!predefined.includes(t)).join('，');
+    $('allowStandardAlarm').checked=c.allow_standard_alarm;
+    syncMode()}
+    form.addEventListener('input',render);
+    form.addEventListener('change',e=>{if(e.target.name==='mode')syncMode();
+    else if((e.target.id==='dayMin'||e.target.id==='nightMin')&&selectedMode()!=='custom'){form.querySelector('input[name="mode"][value="custom"]').checked=true;
+    syncMode()}else render()});
+    $('copyMuseBtn').addEventListener('click',()=>withConfig(async c=>{const copied=await copyText(musePrompt(c));
+    announce(copied?(allMuted(c)?'关闭提醒偏好已复制。页面没有给 Muse 发送消息。':'Muse 配置指令已复制。请自行粘贴到你的 Muse。'):'请在弹窗中手动复制指令。')}));
+    $('copyTestBtn').addEventListener('click',()=>withConfig(async c=>announce((await copyText(testPrompt(c)))?'三分钟测试闹钟指令已复制。请及时自行发送给 Muse。':'请在弹窗中手动复制测试指令，并及时发送。')));
+    $('copyJsonBtn').addEventListener('click',()=>withConfig(async c=>announce((await copyText(JSON.stringify(c,null,2)))?'配置 JSON 已复制。':'请在弹窗中手动复制配置。')));
+    $('saveBtn').addEventListener('click',()=>withConfig(async c=>{try{localStorage.setItem('astra-sentinel-config-v1',JSON.stringify(c));
+    announce('配置已保存在当前浏览器。')}catch{announce('浏览器禁止本地保存，请改用导出文件。',true)}}));
+    $('exportBtn').addEventListener('click',()=>withConfig(async c=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)+'\n'],{type:'application/json'}));
+    a.href=u;
+    a.download='astra-sentinel-config.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1000);
+    announce('配置文件已导出。')}));
+    $('importBtn').addEventListener('click',()=>$('importFile').click());
+    $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];
+    if(!file)return;
+    try{if(file.size>65536)throw Error('配置文件过大');
+    const c=JSON.parse(await file.text());
+    apply(c);
+    announce('配置已导入。')}catch(err){announce('导入失败：'+err.message,true)}finally{e.target.value=''}});
+    $('listenBtn').addEventListener('click',()=>withConfig(async c=>{if(allMuted(c))throw Error('全天静默配置不播放试听。');
+    if(!('speechSynthesis'in window))throw Error('当前浏览器不支持语音试听');
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(textSample(c));
+    u.lang='zh-CN';
+    u.rate=1.04;
+    speechSynthesis.speak(u);
+    announce('正在用浏览器系统声音试听。')}));
+    $('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();
+    announce('已停止试听。')});
+    try{const raw=localStorage.getItem('astra-sentinel-config-v1');
+    if(raw)apply(JSON.parse(raw));
+    else syncMode()}catch{syncMode()}
+  </script>
+</body>
+</html>
