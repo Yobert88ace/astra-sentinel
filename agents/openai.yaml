@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Sentinel｜AI 热点哨兵"
+  short_description: "核验 AI 与 X 热点，按强度和时段准备 Muse 语音闹钟提醒"
+  default_prompt: "用 $astra-sentinel 评估这条 AI 热点是否值得提醒，并给出证据、判级、播报文案和可发布的 X 草稿。"
